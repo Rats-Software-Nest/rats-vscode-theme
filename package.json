@@ -1,0 +1,34 @@
+{
+  "name": "rats-vscode-theme",
+  "displayName": "rats Theme",
+  "description": "Tema escuro rats Original com a paleta oficial do ecossistema rats e destaque de sintaxe Rust Gold.",
+  "version": "0.1.0",
+  "publisher": "rats-software-nest",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": ["Themes"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rats-Software-Nest/rats-vscode-theme.git"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "rats-original",
+        "label": "rats Original",
+        "uiTheme": "vs-dark",
+        "path": "./themes/rats-original-color-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "generate": "python3 scripts/theme.py",
+    "validate": "python3 scripts/theme.py --check",
+    "vscode:prepublish": "npm run validate",
+    "package": "vsce package --no-dependencies --out dist/"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "3.6.0"
+  }
+}
